@@ -248,22 +248,22 @@ func input_handle() -> void:
 				StratagemHeroEffect.instance.audio_press.play()
 				return
 			var current_code: StratagemData.CodeArrow = current_codes[arrow_completed]
-			if (Input.is_action_just_pressed(&"up")):
+			if (Input.is_action_just_pressed(&"ingame_up")):
 				if (current_code == StratagemData.CodeArrow.UP):
 					next_code()
 					StratagemHeroEffect.instance.play_audio_press(StratagemData.CodeArrow.UP)
 				else: wrong_pressed(StratagemData.CodeArrow.UP)
-			if (Input.is_action_just_pressed(&"down")):
+			if (Input.is_action_just_pressed(&"ingame_down")):
 				if (current_code == StratagemData.CodeArrow.DOWN):
 					next_code()
 					StratagemHeroEffect.instance.play_audio_press(StratagemData.CodeArrow.DOWN)
 				else: wrong_pressed(StratagemData.CodeArrow.DOWN)
-			if (Input.is_action_just_pressed(&"left")):
+			if (Input.is_action_just_pressed(&"ingame_left")):
 				if (current_code == StratagemData.CodeArrow.LEFT):
 					next_code()
 					StratagemHeroEffect.instance.play_audio_press(StratagemData.CodeArrow.LEFT)
 				else: wrong_pressed(StratagemData.CodeArrow.LEFT)
-			if (Input.is_action_just_pressed(&"right")):
+			if (Input.is_action_just_pressed(&"ingame_right")):
 				if (current_code == StratagemData.CodeArrow.RIGHT):
 					next_code()
 					StratagemHeroEffect.instance.play_audio_press(StratagemData.CodeArrow.RIGHT)

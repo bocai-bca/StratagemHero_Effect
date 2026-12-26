@@ -150,25 +150,25 @@ func update_check_input() -> void:
 		return
 	var current_arrow: StratagemHeroEffect_EffectGameCore_EffectArrow = n_arrows[current_index]
 	var is_last_one: bool = current_index == stratagem_data.codes.size() - 1
-	if (Input.is_action_just_pressed(&"down")):
+	if (Input.is_action_just_pressed(&"ingame_down")):
 		if (current_arrow.direction_now == StratagemData.CodeArrow.DOWN):
 			press_correct(current_arrow, is_last_one, current_arrow.direction_now)
 			return
 		press_wrong(StratagemData.CodeArrow.DOWN, current_arrow.direction_now)
 		return
-	if (Input.is_action_just_pressed(&"up")):
+	if (Input.is_action_just_pressed(&"ingame_up")):
 		if (current_arrow.direction_now == StratagemData.CodeArrow.UP):
 			press_correct(current_arrow, is_last_one, current_arrow.direction_now)
 			return
 		press_wrong(StratagemData.CodeArrow.UP, current_arrow.direction_now)
 		return
-	if (Input.is_action_just_pressed(&"left")):
+	if (Input.is_action_just_pressed(&"ingame_left")):
 		if (current_arrow.direction_now == StratagemData.CodeArrow.LEFT):
 			press_correct(current_arrow, is_last_one, current_arrow.direction_now)
 			return
 		press_wrong(StratagemData.CodeArrow.LEFT, current_arrow.direction_now)
 		return
-	if (Input.is_action_just_pressed(&"right")):
+	if (Input.is_action_just_pressed(&"ingame_right")):
 		if (current_arrow.direction_now == StratagemData.CodeArrow.RIGHT):
 			press_correct(current_arrow, is_last_one, current_arrow.direction_now)
 			return

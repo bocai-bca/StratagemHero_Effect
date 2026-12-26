@@ -88,22 +88,22 @@ func _update_focus(delta: float) -> void:
 	wrong_protect_timer.update(delta)
 
 func check_input(next_arrow: StratagemHeroEffect_EffectGameCore_EffectArrow) -> void:
-	if (Input.is_action_just_pressed(&"up")):
+	if (Input.is_action_just_pressed(&"ingame_up")):
 		if (next_arrow.direction_now == StratagemData.CodeArrow.UP):
 			input_right(next_arrow)
 		else:
 			input_wrong(StratagemData.CodeArrow.UP)
-	if (Input.is_action_just_pressed(&"down")):
+	if (Input.is_action_just_pressed(&"ingame_down")):
 		if (next_arrow.direction_now == StratagemData.CodeArrow.DOWN):
 			input_right(next_arrow)
 		else:
 			input_wrong(StratagemData.CodeArrow.DOWN)
-	if (Input.is_action_just_pressed(&"left")):
+	if (Input.is_action_just_pressed(&"ingame_left")):
 		if (next_arrow.direction_now == StratagemData.CodeArrow.LEFT):
 			input_right(next_arrow)
 		else:
 			input_wrong(StratagemData.CodeArrow.LEFT)
-	if (Input.is_action_just_pressed(&"right")):
+	if (Input.is_action_just_pressed(&"ingame_right")):
 		if (next_arrow.direction_now == StratagemData.CodeArrow.RIGHT):
 			input_right(next_arrow)
 		else:

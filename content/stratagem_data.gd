@@ -116,6 +116,14 @@ static var list: Dictionary[StringName, StratagemData]:
 					StratagemClass.DEFENCE,
 					false
 				),
+			&"apex":
+				StratagemData.new(
+					preload("res://resources/images/apex.svg"),
+					"stratagem_name.apex",
+					"v<<^v<",
+					StratagemClass.SUPPORT,
+					true
+				),
 			&"arc_thrower":
 				StratagemData.new(
 					preload("res://resources/images/arc_thrower.svg"),
@@ -171,6 +179,22 @@ static var list: Dictionary[StringName, StratagemData]:
 					"v<v>^<",
 					StratagemClass.SUPPORT,
 					true
+				),
+			&"buzzard_mini_nuke_strike":
+				StratagemData.new(
+					preload("res://resources/images/buzzard_mini_nuke_strike.svg"),
+					"stratagem_name.buzzard_mini_nuke_strike",
+					"^<vv^^",
+					StratagemClass.ATTACK,
+					false
+				),
+			&"buzzard_napalm_barrage":
+				StratagemData.new(
+					preload("res://resources/images/buzzard_napalm_barrage.svg"),
+					"stratagem_name.buzzard_napalm_barrage",
+					"^<<>vv",
+					StratagemClass.ATTACK,
+					false
 				),
 			&"c4_pack":
 				StratagemData.new(
@@ -269,6 +293,14 @@ static var list: Dictionary[StringName, StratagemData]:
 					false
 				),
 			&"eagle_cluster_bomb":
+				StratagemData.new(
+					preload("res://resources/images/eagle_cluster_bomb.svg"),
+					"stratagem_name.eagle_cluster_bomb",
+					"^>vv>",
+					StratagemClass.ATTACK,
+					false
+				),
+			&"eagle_gas_strike":
 				StratagemData.new(
 					preload("res://resources/images/eagle_cluster_bomb.svg"),
 					"stratagem_name.eagle_cluster_bomb",
@@ -588,13 +620,29 @@ static var list: Dictionary[StringName, StratagemData]:
 					StratagemClass.DEFENCE,
 					false
 				),
+			&"maelstrom":
+				StratagemData.new(
+					preload("res://resources/images/maelstrom.svg"),
+					"stratagem_name.maelstrom",
+					"<v>v<v^<>",
+					StratagemClass.SUPPORT,
+					false
+				),
 			&"maxigun":
 				StratagemData.new(
 					preload("res://resources/images/maxigun.svg"),
 					"stratagem_name.maxigun",
 					"v<>v^^",
 					StratagemClass.SUPPORT,
-					true  # M-1000 Maxigun
+					true
+				),
+			&"meltagun":
+				StratagemData.new(
+					preload("res://resources/images/meltagun.svg"),
+					"stratagem_name.meltagun",
+					"v<^<<v",
+					StratagemClass.SUPPORT,
+					true
 				),
 			&"mortar_sentry":
 				StratagemData.new(
@@ -603,6 +651,14 @@ static var list: Dictionary[StringName, StratagemData]:
 					"v^>>v",
 					StratagemClass.DEFENCE,
 					false
+				),
+			&"nova":
+				StratagemData.new(
+					preload("res://resources/images/nova.svg"),
+					"stratagem_name.nova",
+					"v<>vv",
+					StratagemClass.SUPPORT,
+					true
 				),
 			&"one_true_flag":
 				StratagemData.new(
@@ -788,6 +844,14 @@ static var list: Dictionary[StringName, StratagemData]:
 					StratagemClass.COMMON,
 					false
 				),
+			&"shield_piercer":
+				StratagemData.new(
+					preload("res://resources/images/shield_piercer.svg"),
+					"stratagem_name.shield_piercer",
+					"v^<>v^",
+					StratagemClass.SUPPORT,
+					false
+				),
 			&"shield_generator_pack":
 				StratagemData.new(
 					preload("res://resources/images/shield_generator_pack.svg"),
@@ -859,6 +923,14 @@ static var list: Dictionary[StringName, StratagemData]:
 					"v<^v<",
 					StratagemClass.SUPPORT,
 					true  # TX-41 Sterilizer
+				),
+			&"stone_burner":
+				StratagemData.new(
+					preload("res://resources/images/stone_burner.svg"),
+					"stratagem_name.stone_burner",
+					"v>^vv",
+					StratagemClass.SUPPORT,
+					true
 				),
 			&"super_earth_flag":
 				StratagemData.new(
@@ -938,10 +1010,10 @@ const STRATAGEM_ORDER_COMMON: Array[StringName] = [
 ]
 ## 支援战备排序
 const STRATAGEM_ORDER_SUPPORT: Array[StringName] = [
-	&"airburst_rocket_launcher", #空爆火箭发射器
-	&"solo_silo", #单兵导弹
 	&"hellbomb_portable", #地狱火背包
 	&"c4_pack", #C4背包
+	&"solo_silo", #单兵导弹
+	&"stone_burner", #石焚器
 	&"railgun", #磁轨炮
 	&"arc_thrower", #电弧发射器
 	&"speargun", #矛枪
@@ -959,7 +1031,11 @@ const STRATAGEM_ORDER_SUPPORT: Array[StringName] = [
 	&"epoch", #纪元
 	&"gl_52_de_escalator", #电榴弹
 	&"grenade_launcher", #榴弹发射器
+	&"meltagun", #热熔枪
+	&"apex", #尖峰
 	&"anti_materiel_rifle", #反器材步枪
+	&"nova", #新星
+	&"airburst_rocket_launcher", #空爆火箭发射器
 	&"recoilless_rifle", #无后座炮
 	&"one_true_flag", #唯一真旗
 	&"defoliation_tool", #除叶工具
@@ -971,6 +1047,7 @@ const STRATAGEM_ORDER_SUPPORT: Array[StringName] = [
 	&"bullet_storm", #子弹风暴
 	&"stalwart", #盟友
 	&"autocannon", #机炮
+	&"shield_piercer", #破盾器
 	&"jump_pack", #跳包
 	&"hover_pack", #飞包
 	&"warp_pack", #传送背包
@@ -990,11 +1067,15 @@ const STRATAGEM_ORDER_SUPPORT: Array[StringName] = [
 	&"fast_recon_vehicle",
 	&"supply_frv",
 	&"incinerator_frv",
+	&"maelstrom",
 	&"bastion_mk_xvi",
 ]
 ## 攻击战备排序
 const STRATAGEM_ORDER_ATTACK: Array[StringName] = [
+	&"buzzard_mini_nuke_strike", #秃鹫核打击
+	&"buzzard_napalm_barrage", #秃鹫凝固汽油弹
 	&"eagle_strafing_run",
+	&"eagle_gas_strike", #飞鹰毒气
 	&"eagle_smoke_strike",
 	&"eagle_110mm_rocket_pods",
 	&"eagle_napalm_airstrike",

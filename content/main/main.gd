@@ -6,6 +6,18 @@ static var instance: StratagemHeroEffect
 
 ## 基准游戏尺寸
 const BASE_SIZE: Vector2 = Vector2(1280.0, 720.0)
+## 主菜单选项数量，值为实际数量-1
+const MAIN_MENU_OPTIONS_COUNT: int = 5
+## 设置菜单第0页选项数量，值为实际数量-1
+const SETTINGS_MENU_OPTIONS_COUNT_PAGE_0: int = 5
+## 设置菜单第1页选项数量，值为实际数量-1
+const SETTINGS_MENU_OPTIONS_COUNT_PAGE_1: int = 3
+## 设置菜单改键界面选项数量，值为实际数量-1
+const SETTINGS_MENU_OPTIONS_COUNT_KEY_EDITING_PAGE: int = 4
+## 高分记录菜单选项数量，值为实际数量-1
+const HIGH_SCORES_MENU_OPTIONS_COUNT: int = 1
+## 高分榜显示类型数量，值为实际数量-1
+const HIGH_SCORES_SHOWING_TYPE_COUNT: int = 5
 
 @onready var audio_title_music: AudioStreamPlayer = $Audio_TitleMusic as AudioStreamPlayer
 @onready var audio_ready: AudioStreamPlayer = $Audio_Ready as AudioStreamPlayer
@@ -160,6 +172,8 @@ static var score_clear_already: bool = false
 static var settings_menu_page: int = 0
 ## 当前是否选择了联机效果模式
 static var selected_online_effect_mode: bool = false
+## 按键修改标志，为0表示上、1表示下、2表示左、3表示右，为其他值表示不在按键修改中
+static var key_bind_editing_flag: int = -1
 
 func _init() -> void:
 	instance = self
@@ -177,6 +191,39 @@ func _ready() -> void:
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(&"Music"), StratagemHeroEffect_SaveAccess.save_struct_in_memory.volume_music)
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(&"SFX"), StratagemHeroEffect_SaveAccess.save_struct_in_memory.volume_sfx)
 
+func _input(event: InputEvent) -> void:
+	if (key_bind_editing_flag == -1): return
+	get_viewport().set_input_as_handled()
+	if (not event.is_released()): return
+	var new_key_bind: InputEventWithModifiers
+	if (event is InputEventKey):
+		if (event.keycode == KEY_ESCAPE):
+			key_bind_editing_flag = -1
+			audio_press.play()
+			n_main_menu_text.update_text()
+			return
+		var new_event_key: InputEventKey = InputEventKey.new()
+		new_event_key.keycode = event.keycode
+		new_key_bind = new_event_key
+	elif (event is InputEventMouseButton):
+		var new_event_key: InputEventMouseButton = InputEventMouseButton.new()
+		new_event_key.button_index = event.button_index
+		new_key_bind = new_event_key
+	else:
+		return
+	match (key_bind_editing_flag):
+		0: #上
+			StratagemHeroEffect_SaveAccess.set_keybind_up(new_key_bind)
+		1: #下
+			StratagemHeroEffect_SaveAccess.set_keybind_down(new_key_bind)
+		2: #左
+			StratagemHeroEffect_SaveAccess.set_keybind_left(new_key_bind)
+		3: #右
+			StratagemHeroEffect_SaveAccess.set_keybind_right(new_key_bind)
+	key_bind_editing_flag = -1
+	audio_press.play()
+	n_main_menu_text.update_text()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if (event is InputEventJoypadMotion):
 		return
@@ -188,12 +235,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			if (event.is_action_released(&"up")):
 				menu_option_focus -= 1
 				if (menu_option_focus < 0):
-					menu_option_focus = 5
+					menu_option_focus = MAIN_MENU_OPTIONS_COUNT
 				n_main_menu_text.update_text()
 				audio_press.play()
 			if (event.is_action_released(&"down")):
 				menu_option_focus += 1
-				if (menu_option_focus > 5):
+				if (menu_option_focus > MAIN_MENU_OPTIONS_COUNT):
 					menu_option_focus = 0
 				n_main_menu_text.update_text()
 				audio_press.play()
@@ -211,10 +258,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				match (settings_menu_page):
 					0:
 						if (menu_option_focus < 0):
-							menu_option_focus = 5
+							menu_option_focus = SETTINGS_MENU_OPTIONS_COUNT_PAGE_0
 					1:
 						if (menu_option_focus < 0):
-							menu_option_focus = 2
+							menu_option_focus = SETTINGS_MENU_OPTIONS_COUNT_PAGE_1
+					-10:
+						if (menu_option_focus < 0):
+							menu_option_focus = SETTINGS_MENU_OPTIONS_COUNT_KEY_EDITING_PAGE
 				n_main_menu_text.update_text()
 				audio_press.play()
 			if (event.is_action_released(&"down")):
@@ -223,10 +273,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				menu_option_focus += 1
 				match (settings_menu_page):
 					0:
-						if (menu_option_focus > 5):
+						if (menu_option_focus > SETTINGS_MENU_OPTIONS_COUNT_PAGE_0):
 							menu_option_focus = 0
 					1:
-						if (menu_option_focus > 2):
+						if (menu_option_focus > SETTINGS_MENU_OPTIONS_COUNT_PAGE_1):
+							menu_option_focus = 0
+					-10:
+						if (menu_option_focus > SETTINGS_MENU_OPTIONS_COUNT_KEY_EDITING_PAGE):
 							menu_option_focus = 0
 				n_main_menu_text.update_text()
 				audio_press.play()
@@ -243,12 +296,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			if (event.is_action_released(&"up")):
 				menu_option_focus -= 1
 				if (menu_option_focus < 0):
-					menu_option_focus = 1
+					menu_option_focus = HIGH_SCORES_MENU_OPTIONS_COUNT
 				n_main_menu_text.update_text()
 				audio_press.play()
 			if (event.is_action_released(&"down")):
 				menu_option_focus += 1
-				if (menu_option_focus > 1):
+				if (menu_option_focus > HIGH_SCORES_MENU_OPTIONS_COUNT):
 					menu_option_focus = 0
 				n_main_menu_text.update_text()
 				audio_press.play()
@@ -303,11 +356,16 @@ func menu_click() -> void:
 						0: #返回
 							game_state = GameState.MainMenu
 							StratagemHeroEffect_SaveAccess.store_save()
-						1: #更改语言
+						1: #改键
+							settings_menu_page = -10
+							menu_option_focus = 0
+							n_main_menu_text.update_text()
+							audio_press.play()
+						2: #更改语言
 							change_language()
 							n_main_menu_text.update_text()
 							audio_press.play()
-						2: #清除分数记录
+						3: #清除分数记录
 							if (not score_clear_already):
 								audio_press.play()
 								if (score_clear_comfirm):
@@ -316,6 +374,29 @@ func menu_click() -> void:
 								else:
 									score_clear_comfirm = true
 							n_main_menu_text.update_text()
+				-10: #改键界面
+					match (menu_option_focus):
+						0: #返回
+							settings_menu_page = 1
+							menu_option_focus = 1
+							n_main_menu_text.update_text()
+							audio_press.play()
+						1: #上
+							key_bind_editing_flag = 0
+							n_main_menu_text.update_text()
+							audio_press.play()
+						2: #下
+							key_bind_editing_flag = 1
+							n_main_menu_text.update_text()
+							audio_press.play()
+						3: #左
+							key_bind_editing_flag = 2
+							n_main_menu_text.update_text()
+							audio_press.play()
+						4: #右
+							key_bind_editing_flag = 3
+							n_main_menu_text.update_text()
+							audio_press.play()
 		GameState.Helps:
 			match (menu_option_focus):
 				0: #返回
@@ -363,7 +444,7 @@ func menu_turn_left() -> void:
 				1: #切换高分类别
 					high_scores_showing_type -= 1
 					if (high_scores_showing_type < 0):
-						high_scores_showing_type = 5
+						high_scores_showing_type = HIGH_SCORES_SHOWING_TYPE_COUNT
 					n_main_menu_text.update_text()
 					audio_press.play()
 
@@ -408,7 +489,7 @@ func menu_turn_right() -> void:
 			match (menu_option_focus):
 				1: #切换高分类别
 					high_scores_showing_type += 1
-					if (high_scores_showing_type > 5):
+					if (high_scores_showing_type > HIGH_SCORES_SHOWING_TYPE_COUNT):
 						high_scores_showing_type = 0
 					n_main_menu_text.update_text()
 					audio_press.play()

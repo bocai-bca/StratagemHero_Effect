@@ -4,6 +4,57 @@ class_name StratagemHeroEffect_SaveAccess
 
 static var save_struct_in_memory: SaveStruct = SaveStruct.new()
 
+## 设置按键绑定-上，会把传入的event设置进save_struct_in_memory，并且更新InputMap
+static func set_keybind_up(new_event: InputEventWithModifiers) -> void:
+	save_struct_in_memory.keybind_up = new_event
+	for map_event in InputMap.action_get_events(&"ingame_up"):
+		if (map_event is InputEventKey or map_event is InputEventMouseButton):
+			InputMap.action_erase_event(&"ingame_up", map_event)
+	InputMap.action_add_event(&"ingame_up", new_event)
+
+## 设置按键绑定-下，会把传入的event设置进save_struct_in_memory，并且更新InputMap
+static func set_keybind_down(new_event: InputEventWithModifiers) -> void:
+	save_struct_in_memory.keybind_down = new_event
+	for map_event in InputMap.action_get_events(&"ingame_down"):
+		if (map_event is InputEventKey or map_event is InputEventMouseButton):
+			InputMap.action_erase_event(&"ingame_down", map_event)
+	InputMap.action_add_event(&"ingame_down", new_event)
+
+## 设置按键绑定-左，会把传入的event设置进save_struct_in_memory，并且更新InputMap
+static func set_keybind_left(new_event: InputEventWithModifiers) -> void:
+	save_struct_in_memory.keybind_left = new_event
+	for map_event in InputMap.action_get_events(&"ingame_left"):
+		if (map_event is InputEventKey or map_event is InputEventMouseButton):
+			InputMap.action_erase_event(&"ingame_left", map_event)
+	InputMap.action_add_event(&"ingame_left", new_event)
+
+## 设置按键绑定-右，会把传入的event设置进save_struct_in_memory，并且更新InputMap
+static func set_keybind_right(new_event: InputEventWithModifiers) -> void:
+	save_struct_in_memory.keybind_right = new_event
+	for map_event in InputMap.action_get_events(&"ingame_right"):
+		if (map_event is InputEventKey or map_event is InputEventMouseButton):
+			InputMap.action_erase_event(&"ingame_right", map_event)
+	InputMap.action_add_event(&"ingame_right", new_event)
+
+## 从JSON读取出InputEvent，只认根中的type和code键，如果不符合标准会返回null
+static func read_event_from_json(json: Dictionary) -> InputEventWithModifiers:
+	if (json == null): return null
+	if (not json.has("type")): return null
+	if (not json.has("code")): return null
+	var type: String = json.get("type") as String
+	if (type == null): return null
+	var code: int = json.get("code") as int
+	if (code <= 0): return null
+	if (type == "keyboard"):
+		var event: InputEventKey = InputEventKey.new()
+		event.keycode = code as Key
+		return event
+	elif (type == "mouse"):
+		var event: InputEventMouseButton = InputEventMouseButton.new()
+		event.button_index = code as MouseButton
+		return event
+	return null
+
 static func load_save() -> bool:
 	var save_data_path: String = "user://save_data.json"
 	if (not FileAccess.file_exists(save_data_path)):
@@ -46,6 +97,18 @@ static func load_save() -> bool:
 		save_struct_in_memory.effect_high_score_terminal = EffectHighScoreStruct.from_dictionary_deep(data_dictionary.get("effect_high_score_terminal", null))
 	if (data_dictionary.has("effect_mode_stratagems_enabled")):
 		save_struct_in_memory.effect_mode_stratagems_enabled = SaveStruct.stratagems_enabled_from_var(data_dictionary.get("effect_mode_stratagems_enabled", []))
+	if (data_dictionary.has("keybind_up")):
+		var event: InputEventWithModifiers = read_event_from_json(data_dictionary.get("keybind_up") as Dictionary)
+		if (event != null): set_keybind_up(event)
+	if (data_dictionary.has("keybind_down")):
+		var event: InputEventWithModifiers = read_event_from_json(data_dictionary.get("keybind_down") as Dictionary)
+		if (event != null): set_keybind_down(event)
+	if (data_dictionary.has("keybind_left")):
+		var event: InputEventWithModifiers = read_event_from_json(data_dictionary.get("keybind_left") as Dictionary)
+		if (event != null): set_keybind_left(event)
+	if (data_dictionary.has("keybind_right")):
+		var event: InputEventWithModifiers = read_event_from_json(data_dictionary.get("keybind_right") as Dictionary)
+		if (event != null): set_keybind_right(event)
 	return true
 
 static func store_save() -> bool:
@@ -68,6 +131,22 @@ static func store_save() -> bool:
 		"effect_high_score_multilines": save_struct_in_memory.effect_high_score_multilines.to_dictionary_deep(),
 		"effect_high_score_terminal": save_struct_in_memory.effect_high_score_terminal.to_dictionary_deep(),
 		"effect_mode_stratagems_enabled": save_struct_in_memory.effect_mode_stratagems_enabled,
+		"keybind_up": {
+			"type": "keyboard" if save_struct_in_memory.keybind_up is InputEventKey else "mouse",
+			"code": (save_struct_in_memory.keybind_up as InputEventKey).keycode as int if save_struct_in_memory.keybind_up is InputEventKey else (save_struct_in_memory.keybind_up as InputEventMouseButton).button_index as int
+		},
+		"keybind_down": {
+			"type": "keyboard" if save_struct_in_memory.keybind_down is InputEventKey else "mouse",
+			"code": (save_struct_in_memory.keybind_down as InputEventKey).keycode as int if save_struct_in_memory.keybind_down is InputEventKey else (save_struct_in_memory.keybind_down as InputEventMouseButton).button_index as int
+		},
+		"keybind_left": {
+			"type": "keyboard" if save_struct_in_memory.keybind_left is InputEventKey else "mouse",
+			"code": (save_struct_in_memory.keybind_left as InputEventKey).keycode as int if save_struct_in_memory.keybind_left is InputEventKey else (save_struct_in_memory.keybind_left as InputEventMouseButton).button_index as int
+		},
+		"keybind_right": {
+			"type": "keyboard" if save_struct_in_memory.keybind_right is InputEventKey else "mouse",
+			"code": (save_struct_in_memory.keybind_right as InputEventKey).keycode as int if save_struct_in_memory.keybind_right is InputEventKey else (save_struct_in_memory.keybind_right as InputEventMouseButton).button_index as int
+		},
 	}
 	if (not file_access.store_string(JSON.stringify(data_dictionary, "\t"))):
 		push_error("StratagemHeroEffect_SaveAccess: Error on storing save data, ErrorCode=", file_access.get_error())
@@ -167,14 +246,17 @@ static func check_and_save_effect_score(special_mode: StratagemHeroEffect_Effect
 		print("New high score for effect mode")
 	return result
 
-## 清除分数，实际上的行为是新建一个SaveStruct实例然后把音量数据转移过去
+## 清除分数
 static func clear_score() -> void:
 	if (save_struct_in_memory == null):
 		return
-	var new_save: SaveStruct = SaveStruct.new()
-	new_save.volume_music = save_struct_in_memory.volume_music
-	new_save.volume_sfx = save_struct_in_memory.volume_sfx
-	save_struct_in_memory = new_save
+	save_struct_in_memory.classic_high_score = HighScoreStruct.new()
+	save_struct_in_memory.classic_high_level = HighScoreStruct.new()
+	save_struct_in_memory.effect_high_score_none = EffectHighScoreStruct.new()
+	save_struct_in_memory.effect_high_score_dictation = EffectHighScoreStruct.new()
+	save_struct_in_memory.effect_high_score_greatwall = EffectHighScoreStruct.new()
+	save_struct_in_memory.effect_high_score_multilines = EffectHighScoreStruct.new()
+	save_struct_in_memory.effect_high_score_terminal = EffectHighScoreStruct.new()
 
 ## 存档主要结构类
 class SaveStruct extends RefCounted:
@@ -191,6 +273,23 @@ class SaveStruct extends RefCounted:
 	var effect_high_score_multilines: EffectHighScoreStruct = EffectHighScoreStruct.new()
 	var effect_high_score_terminal: EffectHighScoreStruct = EffectHighScoreStruct.new()
 	var effect_mode_stratagems_enabled: Array[StringName] = StratagemData.list.keys() as Array[StringName]
+	var keybind_up: InputEventWithModifiers
+	var keybind_down: InputEventWithModifiers
+	var keybind_left: InputEventWithModifiers
+	var keybind_right: InputEventWithModifiers
+	func _init() -> void:
+		var key_bind_new: InputEventKey = InputEventKey.new()
+		key_bind_new.keycode = KEY_W
+		keybind_up = key_bind_new
+		key_bind_new = InputEventKey.new()
+		key_bind_new.keycode = KEY_S
+		keybind_down = key_bind_new
+		key_bind_new = InputEventKey.new()
+		key_bind_new.keycode = KEY_A
+		keybind_left = key_bind_new
+		key_bind_new = InputEventKey.new()
+		key_bind_new.keycode = KEY_D
+		keybind_right = key_bind_new
 	static func stratagems_enabled_from_var(var_data: Variant) -> Array[StringName]:
 		var result: Array[StringName] = []
 		var array_data: Array = var_data as Array

@@ -53,16 +53,35 @@ func update_text() -> void:
 					text += "\n[color=yellow][b]" + sfx_variant_text + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 5) else "\n" + sfx_variant_text
 				1:
 					text += "[color=yellow][b]" + tr(&"menu_general_text_back") + tr(&"settings_text.back_button_to_next_page_text") + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 0) else tr(&"menu_general_text_back") + tr(&"settings_text.back_button_to_next_page_text")
+					text += "\n[color=yellow][b]" + tr(&"settings_text.edit_key") + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 1) else "\n" + tr(&"settings_text.edit_key")
 					var score_clear_text: String
-					text += "\n[color=yellow][b]" + tr(&"settings_text.language") + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 1) else "\n" + tr(&"settings_text.language")
+					text += "\n[color=yellow][b]" + tr(&"settings_text.language") + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 2) else "\n" + tr(&"settings_text.language")
 					if (StratagemHeroEffect.instance.score_clear_already):
 						score_clear_text = tr(&"settings_text.clear_score_already")
 					elif (StratagemHeroEffect.instance.score_clear_comfirm):
 						score_clear_text = tr(&"settings_text.clear_score_confirm")
 					else:
 						score_clear_text = tr(&"settings_text.clear_score")
-					text += "\n[color=yellow][b]" + score_clear_text + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 2) else "\n" + score_clear_text
-					text += "\n\n\n\n\n"
+					text += "\n[color=yellow][b]" + score_clear_text + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 3) else "\n" + score_clear_text
+					text += "\n\n\n"
+				-10: #改键界面
+					text += "[color=yellow][b]" + tr(&"menu_general_text_back") + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 0) else tr(&"menu_general_text_back")
+					if (StratagemHeroEffect.key_bind_editing_flag == 0):
+						text += "\n[color=yellow][b]" + tr(&"settings_text.edit_key_up") + "..." + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 1) else "\n" + tr(&"settings_text.edit_key_up") + "..."
+					else:
+						text += "\n[color=yellow][b]" + tr(&"settings_text.edit_key_up") + StratagemHeroEffect_SaveAccess.save_struct_in_memory.keybind_up.as_text() + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 1) else "\n" + tr(&"settings_text.edit_key_up") + StratagemHeroEffect_SaveAccess.save_struct_in_memory.keybind_up.as_text()
+					if (StratagemHeroEffect.key_bind_editing_flag == 1):
+						text += "\n[color=yellow][b]" + tr(&"settings_text.edit_key_down") + "..." + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 2) else "\n" + tr(&"settings_text.edit_key_down") + "..."
+					else:
+						text += "\n[color=yellow][b]" + tr(&"settings_text.edit_key_down") + StratagemHeroEffect_SaveAccess.save_struct_in_memory.keybind_down.as_text() + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 2) else "\n" + tr(&"settings_text.edit_key_down") + StratagemHeroEffect_SaveAccess.save_struct_in_memory.keybind_down.as_text()
+					if (StratagemHeroEffect.key_bind_editing_flag == 2):
+						text += "\n[color=yellow][b]" + tr(&"settings_text.edit_key_left") + "..." + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 3) else "\n" + tr(&"settings_text.edit_key_left") + "..."
+					else:
+						text += "\n[color=yellow][b]" + tr(&"settings_text.edit_key_left") + StratagemHeroEffect_SaveAccess.save_struct_in_memory.keybind_left.as_text() + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 3) else "\n" + tr(&"settings_text.edit_key_left") + StratagemHeroEffect_SaveAccess.save_struct_in_memory.keybind_left.as_text()
+					if (StratagemHeroEffect.key_bind_editing_flag == 3):
+						text += "\n[color=yellow][b]" + tr(&"settings_text.edit_key_right") + "..." + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 4) else "\n" + tr(&"settings_text.edit_key_right") + "..."
+					else:
+						text += "\n[color=yellow][b]" + tr(&"settings_text.edit_key_right") + StratagemHeroEffect_SaveAccess.save_struct_in_memory.keybind_right.as_text() + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 4) else "\n" + tr(&"settings_text.edit_key_right") + StratagemHeroEffect_SaveAccess.save_struct_in_memory.keybind_right.as_text()
 		StratagemHeroEffect.GameState.Helps:
 			text += "[color=yellow][b]" + tr(&"menu_general_text_back") + "[/b][/color]" if (StratagemHeroEffect.menu_option_focus == 0) else tr(&"menu_general_text_back")
 			text += "\n\n\n\n\n\n\n"

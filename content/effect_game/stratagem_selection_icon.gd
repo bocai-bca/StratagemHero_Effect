@@ -27,7 +27,7 @@ func _process(_delta: float) -> void:
 		self_modulate = Color(1.0, 1.0, rgb)
 
 func _physics_process(_delta: float) -> void:
-	custom_minimum_size = Vector2.ONE * StratagemHeroEffect.instance.get_fit_size(66.0)
+	custom_minimum_size = Vector2.ONE * StratagemHeroEffect.instance.get_fit_size(61.0)
 	size = custom_minimum_size
 
 ## 创建一个本类的实例，本方法返回值可直接送进add_child()添加进场景树

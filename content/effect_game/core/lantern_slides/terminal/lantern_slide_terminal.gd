@@ -104,25 +104,25 @@ func update_arrows(delta: float) -> void:
 		n_arrow.position.x -= 0.5 * width_used
 
 func check_input() -> void:
-	if (Input.is_action_just_pressed(&"down")):
+	if (Input.is_action_just_pressed(&"ingame_down")):
 		if (next_code_cache == StratagemData.CodeArrow.DOWN):
 			press_correct(n_arrows[next_arrow_index_cache])
 			StratagemHeroEffect.instance.audio_press_down.play()
 			return
 		press_wrong(StratagemData.CodeArrow.DOWN)
-	elif (Input.is_action_just_pressed(&"up")):
+	elif (Input.is_action_just_pressed(&"ingame_up")):
 		if (next_code_cache == StratagemData.CodeArrow.UP):
 			press_correct(n_arrows[next_arrow_index_cache])
 			StratagemHeroEffect.instance.audio_press_up.play()
 			return
 		press_wrong(StratagemData.CodeArrow.UP)
-	elif (Input.is_action_just_pressed(&"left")):
+	elif (Input.is_action_just_pressed(&"ingame_left")):
 		if (next_code_cache == StratagemData.CodeArrow.LEFT):
 			press_correct(n_arrows[next_arrow_index_cache])
 			StratagemHeroEffect.instance.audio_press_left.play()
 			return
 		press_wrong(StratagemData.CodeArrow.LEFT)
-	elif (Input.is_action_just_pressed(&"right")):
+	elif (Input.is_action_just_pressed(&"ingame_right")):
 		if (next_code_cache == StratagemData.CodeArrow.RIGHT):
 			press_correct(n_arrows[next_arrow_index_cache])
 			StratagemHeroEffect.instance.audio_press_right.play()
